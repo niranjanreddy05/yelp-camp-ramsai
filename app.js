@@ -23,12 +23,8 @@ const MongoStore = require('connect-mongo');
 const dbUrl = process.env.MONGODB_URL || 'mongodb://localhost:27017/yelp-camp';
 
 mongoose.connect(dbUrl)
-    .then(() => {
-        console.log("Database connected");
-    })
-    .catch(err => {
-        console.error("Connection error:", err);
-    });
+    .then(() => console.log("Database connected"))
+    .catch(err => console.error("Connection error:", err));
 
 // === VIEW ENGINE ===
 app.set('views', path.join(__dirname, 'views'));
@@ -44,16 +40,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 const store = MongoStore.create({
     mongoUrl: dbUrl,
     secret: process.env.SESSION_SECRET || 'thisissecret',
-    touchAfter: 24 * 60 * 60 // lazy update (1 day)
+    touchAfter: 24 * 60 * 60 // 1 day
 });
 
-store.on("error", function (e) {
-    console.log("SESSION STORE ERROR", e);
-});
+store.on("error", e => console.log("SESSION STORE ERROR", e));
 
 const sessionConfig = {
     store,
-    name: 'session', // custom cookie name
+    name: 'session',
     secret: process.env.SESSION_SECRET || 'thisissecret',
     resave: false,
     saveUninitialized: true,
@@ -86,20 +80,13 @@ app.use('/campgrounds', campgrounds);
 app.use('/campgrounds/:id/reviews', reviews);
 app.use('/', userRoute);
 
-app.get('/', (req, res) => {
-    res.render('home');
-});
+app.get('/', (req, res) => res.render('home'));
 
 // === ERROR HANDLING ===
 app.all('*', (req, res, next) => {
     next(new ExpressError('Page not found', 404));
 });
 
-<<<<<<< HEAD
-app.listen(3019,()=>{
-    console.log('serving on port 3019')
-}) 
-=======
 app.use((err, req, res, next) => {
     const { statuscode = 500 } = err;
     if (!err.message) err.message = 'Oh no, something went wrong!';
@@ -111,4 +98,3 @@ const PORT = process.env.PORT || 3019;
 app.listen(PORT, () => {
     console.log(`Serving on port ${PORT}`);
 });
->>>>>>> dacabf9 (Updated backend with MapTiler integration)
