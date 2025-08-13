@@ -1,0 +1,71 @@
+<% layout('layouts/boilerplate')%>
+
+<div class="container py-5">
+    <h1 class="text-center fw-bold mb-4 text-dark">New Campground</h1>
+    <div class="col-12 col-md-6 offset-md-3">
+        <div class="card shadow-sm border-0 p-4 bg-white">
+            <form action="/campgrounds" method="POST" novalidate class="validate-form" enctype="multipart/form-data">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="title">Title</label>
+                    <input class="form-control border-dark" type="text" id="title" name="campground[title]" required>
+                    <div class="valid-feedback">Looks good!</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="location">Location</label>
+                    <input class="form-control border-dark" type="text" id="location" name="campground[location]" required>
+                    <div class="valid-feedback">Looks good!</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="price">Campground Price</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-white border-dark" id="price-label">$</span>
+                        <input type="text" class="form-control border-dark" id="price" placeholder="0.00" 
+                               aria-label="price" aria-describedby="price-label" name="campground[price]" required>
+                        <div class="valid-feedback">Looks good!</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="description">Description</label>
+                    <textarea class="form-control border-dark" id="description" name="campground[description]" rows="4" required></textarea>
+                    <div class="valid-feedback">Looks good!</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label fw-semibold">Upload Images</label>
+                    <input class="form-control border-dark" type="file" id="image" name="image" multiple>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button class="btn btn-dark btn-lg">Add Campground</button>
+                </div>
+            </form>
+
+            <div class="text-center">
+                <a href="/campgrounds" class="text-decoration-none text-dark fw-semibold">
+                    ← Back to All Campgrounds
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa; /* Light gray background */
+    }
+    .card {
+        border-radius: 12px;
+    }
+    .btn-dark {
+        border-width: 2px;
+    }
+    .btn-dark:hover {
+        background-color: white;
+        color: black;
+        border: 2px solid black;
+    }
+</style>

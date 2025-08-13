@@ -1,0 +1,97 @@
+<% layout('layouts/boilerplate') %>
+
+<!-- Full-screen background -->
+<div class="background"></div>
+
+<!-- Content -->
+<div class="home-wrapper d-flex flex-column justify-content-center align-items-center text-center">
+    <div class="cover-container">
+        <h1 class="display-3 fw-bold mb-4">YelpCamp</h1>
+        <p class="lead mb-5">
+            Welcome to <strong>YelpCamp!</strong><br>
+            Jump right in and explore our many campgrounds.<br>
+            Share your own adventures and discover others’ experiences!
+        </p>
+        <a href="/campgrounds" class="btn btn-lg hover-invert fw-bold px-5 py-3">
+            View Camps
+        </a>
+    </div>
+</div>
+
+<style>
+/* Remove scrolling */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* Disable scrolling */
+}
+
+/* Full viewport background */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: white; /* Clean white background */
+}
+
+/* Main wrapper */
+.home-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    color: #222; /* Dark grey text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Title styling */
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Paragraph */
+.lead {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 2rem;
+}
+
+/* Button styling */
+.hover-invert {
+    padding: 0.8rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background-color: black;
+    border: 2px solid black;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+    text-decoration: none;
+}
+.hover-invert:hover {
+    background-color: white;
+    color: black;
+    border: 2px solid black;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    .lead {
+        font-size: 1rem;
+    }
+}
+</style>

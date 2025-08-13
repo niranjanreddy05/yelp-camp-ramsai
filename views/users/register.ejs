@@ -1,0 +1,57 @@
+<% layout('layouts/boilerplate')%>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-5">
+            <div class="card shadow-sm border-0 p-4 bg-white">
+                <h1 class="text-center fw-bold mb-4 text-dark">Register</h1>
+                
+                <form action="/register" method="POST" class="validate-form" novalidate>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="username">Username</label>
+                        <input class="form-control border-dark" type="text" id="username" name="username" required>
+                        <div class="valid-feedback">Looks good!</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="email">Email</label>
+                        <input class="form-control border-dark" type="email" id="email" name="email" required>
+                        <div class="valid-feedback">Looks good!</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="password">Password</label>
+                        <input class="form-control border-dark" type="password" id="password" name="password" required>
+                        <div class="valid-feedback">Looks good!</div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-dark btn-lg">Register</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a href="/login" class="text-decoration-none text-dark fw-semibold">Already have an account? Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .card {
+        border-radius: 12px;
+    }
+    .btn-dark {
+        border-width: 2px;
+    }
+    .btn-dark:hover {
+        background-color: white;
+        color: black;
+        border: 2px solid black;
+    }
+</style>

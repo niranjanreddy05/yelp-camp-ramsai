@@ -1,0 +1,96 @@
+<% layout('layouts/boilerplate')%>
+
+<div class="container py-5">
+    <h1 class="text-center fw-bold mb-4 text-dark">Edit Campground</h1>
+    <div class="col-12 col-md-6 offset-md-3">
+        <div class="card shadow-sm border-0 p-4 bg-white">
+            <form action="/campgrounds/<%=campground._id%>?_method=PUT" method="POST" novalidate class="validate-form" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="title">Title</label>
+                    <input class="form-control border-dark" type="text" id="title" name="campground[title]" 
+                           value="<%=campground.title %>" required>
+                    <div class="valid-feedback">Looks good!</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="location">Location</label>
+                    <input class="form-control border-dark" type="text" id="location" name="campground[location]" 
+                           value="<%=campground.location %>" required>
+                    <div class="valid-feedback">Looks good!</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="price">Campground Price</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-white border-dark" id="price-label">$</span>
+                        <input type="text" class="form-control border-dark" id="price" placeholder="0.00" 
+                               aria-label="price" aria-describedby="price-label" 
+                               name="campground[price]" value="<%=campground.price %>" required>
+                        <div class="valid-feedback">Looks good!</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="description">Description</label>
+                    <textarea class="form-control border-dark" id="description" 
+                              name="campground[description]" rows="4" required><%= campground.description %></textarea>
+                    <div class="valid-feedback">Looks good!</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label fw-semibold">Upload Images</label>
+                    <input class="form-control border-dark" type="file" id="image" name="image" multiple>
+                </div>
+
+                <% if (campground.image.length > 0) { %>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Existing Images</label>
+                        <div class="row g-3">
+                            <% campground.image.forEach(function(img,i){ %>
+                                <div class="col-6 col-md-4 text-center">
+                                    <img src="<%= img.thumbnail %>" class="img-thumbnail border-dark mb-2" alt="Campground Image">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="image-<%= i %>" name="deleteImages[]" value="<%= img.filename %>">
+                                        <label class="form-check-label" for="image-<%= i %>">Delete?</label>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    </div>
+                <% } %>
+
+                <div class="d-grid mb-3">
+                    <button class="btn btn-dark btn-lg">Update Campground</button>
+                </div>
+            </form>
+
+            <div class="text-center">
+                <a href="/campgrounds/<%= campground._id %>" class="text-decoration-none text-dark fw-semibold">
+                    ← Back To Campground
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .card {
+        border-radius: 12px;
+    }
+    .btn-dark {
+        border-width: 2px;
+    }
+    .btn-dark:hover {
+        background-color: white;
+        color: black;
+        border: 2px solid black;
+    }
+    .img-thumbnail {
+        max-height: 150px;
+        object-fit: cover;
+    }
+</style>

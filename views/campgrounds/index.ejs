@@ -1,0 +1,65 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold col-12 col-sm-auto mb-2 mb-sm-0 text-dark">All Campgrounds</h1>
+    <a href="/campgrounds/new" class="btn btn-outline-dark btn-lg col-12 col-sm-auto">
+        + Add Campground
+    </a>
+</div>
+
+<% if (campgrounds.length === 0) { %>
+    <div class="alert alert-secondary shadow-sm">
+        No campgrounds found. <a href="/campgrounds/new" class="alert-link text-dark">Create one</a>!
+    </div>
+<% } else { %>
+    <div class="row g-4">
+        <% for (let campground of campgrounds) { %>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm campground-card bg-white">
+                    <img class="card-img-top img-fluid rounded-top" 
+                         src="<%= campground.image[0].url %>" 
+                         alt="<%= campground.title %>"
+                         style="height: 200px; object-fit: cover;">
+                    
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold text-dark">
+                            <%= campground.title %>
+                        </h5>
+                        <p class="card-text text-secondary flex-grow-1">
+                            <%= campground.description.length > 80 ? campground.description.substring(0,80) + '...' : campground.description %>
+                        </p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                <i class="bi bi-geo-alt-fill"></i> <%= campground.location %>
+                            </small>
+                        </p>
+                        <a class="btn btn-outline-dark mt-auto" href="/campgrounds/<%= campground._id %>">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+<% } %>
+
+<style>
+    body {
+        background-color: #f8f9fa; /* light gray background */
+    }
+    .campground-card:hover {
+        transform: translateY(-5px);
+        transition: 0.3s ease;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+    }
+    .btn-outline-dark {
+        border-width: 2px;
+    }
+    .btn-outline-dark:hover {
+        background-color: black;
+        color: white;
+    }
+</style>
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
